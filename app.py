@@ -31,7 +31,7 @@ st.markdown("""
 
 API_KEY = st.secrets["API_KEY"]
 SECRET_KEY = st.secrets["SECRET_KEY"]
-SUPABASE_URL = st.secrets["SUPABASE_URL"]
+SUPABASE_URL = "https://supabase.co"
 SUPABASE_KEY = st.secrets["SUPABASE_KEY"]
 
 headers = {
