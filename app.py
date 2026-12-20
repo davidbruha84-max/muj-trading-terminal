@@ -32,20 +32,27 @@ st.markdown("""
 API_KEY = st.secrets["API_KEY"]
 SECRET_KEY = st.secrets["SECRET_KEY"]
 SUPABASE_URL = "https://gqpwioakdqhyqicgbgmi.supabase.co"
-SUPABASE_KEY = st.secrets["SUPABASE_KEY"]
+SUPABASE_KEY = st.secrets["SUPABASE_KEY"].strip()
 
 headers = {
     "apikey": SUPABASE_KEY,
-    "Authorization": f"Bearer {SUPABASE_KEY}",
     "Content-Type": "application/json",
     "Prefer": "return=representation"
 }
 
 def nacti_nastaveni():
     res = requests.get(f"{SUPABASE_URL}/rest/v1/nastaveni?id=eq.1", headers=headers)
-    return res.json()[0]
+    if res.status_code != 200:
+        st.error(f"Chyba databáze (kód {res.status_code}): {res.text}")
+        st.stop()
+    data = res.json()
+    if not data:
+        st.error("Tabulka 'nastaveni' je prázdná. Spusťte v Supabase Krok 2 (INSERT).")
+        st.stop()
+    return data[0]
 
 cfg = nacti_nastaveni()
+
 TICKER = cfg["ticker"]
 
 trading_client = TradingClient(API_KEY, SECRET_KEY, paper=True)
